@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-223601-48BF-KurkovA284005LowerBitRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every integer $n>1$ satisfies the identity below, where $L=\\lfloor\\log_2 n\\rfloor$, $f(n)=n-2^L$ is the index obtained by deleting the leading binary one, and $T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ is the bit at position $k$, counted from the least significant bit.\n\n$$\na(n)=2a\\bigl(f(n)\\bigr)+\n\\sum_{k=0}^{L-1}a\\bigl(f(n)+2^k(1-T(n,k))\\bigr).\n$$\n\nThe sum takes one term for each position $0\\le k<L$. Each position where $T(n,k)=1$ contributes a copy of $a(f(n))$.",
+          "title": "Kurkov’s lower-bit recurrence for OEIS A284005",
+          "value": "The recurrence expresses each term beyond the initial values through the index obtained by deleting its leading binary one and the indices obtained by setting each of its lower bits in turn."
+        },
+        "zh": {
+          "statement": "证明下式对每个整数 $n>1$ 成立。这里 $L=\\lfloor\\log_2 n\\rfloor$，$f(n)=n-2^L$ 表示去掉二进制最高位的 $1$ 后得到的下标，$T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ 表示从最低位起编号为 $k$ 的二进制位。\n\n$$\na(n)=2a\\bigl(f(n)\\bigr)+\n\\sum_{k=0}^{L-1}a\\bigl(f(n)+2^k(1-T(n,k))\\bigr).\n$$\n\n求和对每个位置 $0\\le k<L$ 各取一项。凡 $T(n,k)=1$ 的位置，各贡献一个 $a(f(n))$。",
+          "title": "Kurkov 的 OEIS A284005 低位递推",
+          "value": "这条递推将初值之后的每一项表示为去掉最高位所得下标及逐个将其低位置一所得下标处的数列值之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A284005, FORMULA (%F), first conjecture, dated November 10, 2019. See the sequence name (%N) for the defining recurrence and the data for the initial values.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the lower-bit recurrence in the OEIS entry authored by Antti Karttunen. TrureTuring gives a Lean proof for the entire original domain.",
+        "revision": "a7011c6a149de3b2071d0316295563672297ccbd",
+        "sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b"
+      },
+      "state": "preparing",
+      "target_digest": "8dea39d628f0b7d0c27245aa751e5b21f580eb9ec8004d5a64a4ae4fe03e335e"
+    }
+  }
 }
