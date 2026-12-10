@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binary digit sum at zero is zero, and the digit sum at one is one. The source gives the two sequence values at those indices explicitly.",
+      "clause": "sequence-domain-and-weight",
+      "conclusion": "The same binary weight appears in the multiplier of the defining recurrence and identifies the terms to which the claimed equality applies.",
+      "definitions": "OEIS A000120 counts the ones in base two. Each digit is zero or one, so summing Nat.digits in base two computes the same count.",
+      "dependencies": "The source names OEIS A000120 in its sequence definition. Lean uses the digit list and its sum from Mathlib, with no external assumption about the weight.",
+      "hypotheses": "The typed binder is followed by the two initial values and the defining recurrence, which identify the function with the source sequence.",
+      "nonvacuity": "The sequence exists by recursion on the smaller index obtained by halving. The fixed upstream declaration supplies a concrete inhabitant of the assumptions.",
+      "quantifiers": "The source uses a sequence on the natural indices, including zero. The Lean binder covers every natural-valued function on those indices.",
+      "scope_and_credit": "The sequence name of Antti Karttunen’s OEIS A284005 entry identifies the weight used by Mikhail Kurkov’s November 2019 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one supply initial data. The strict inequality on the later index makes two the first instance of the conclusion.",
+      "clause": "initial-values",
+      "conclusion": "The sequence values at the initial indices fix the start of the recurrence from which all later terms are determined.",
+      "definitions": "The values at indices zero and one are respectively one and two. Both occur explicitly in the source conjecture and as the first two entries in the data.",
+      "dependencies": "The base values follow from the FORMULA conjecture and the displayed data. No theorem about a different OEIS sequence is required.",
+      "hypotheses": "The two equalities are successive implication premises together with the subsequent recurrence premise, so the equality is tested for the specified sequence.",
+      "nonvacuity": "The base values agree with the OEIS data, and the halving recurrence can be used to define each later value from already defined values.",
+      "quantifiers": "Each arbitrary function in the Lean statement must satisfy both base equalities before the conclusion is required at its universally quantified indices.",
+      "scope_and_credit": "These are the initial values in Kurkov’s November 2019 statement. Karttunen is credited as author of the OEIS entry containing the data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the recursion calls index one. The initial values supply the cases at zero and one, and the recursive argument is strictly smaller at every index above one.",
+      "clause": "binary-weight-defining-recurrence",
+      "conclusion": "This premise specifies the same sequence as the OEIS name and is used to identify the function in the lower-bit identity.",
+      "definitions": "Division of a natural index by two rounds down. The multiplier is one plus the number of ones in its binary representation.",
+      "dependencies": "The sequence name on the fixed A284005 page displays the recurrence using A000120. Lean expresses the weight directly as the base-two digit sum.",
+      "hypotheses": "Lean assumes the displayed recurrence for all indices above one and takes both initial values from their separate premises.",
+      "nonvacuity": "Halving above one strictly decreases the index, so the recurrence and initial values specify a unique sequence of natural numbers.",
+      "quantifiers": "The defining recurrence is a premise for every natural index strictly greater than one, independently of the later universal index in the conclusion.",
+      "scope_and_credit": "This is the defining recurrence in Karttunen’s sequence entry. Kurkov’s separately dated lower-bit formula is the conclusion under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the leading bit of a power of two leaves zero. In particular, the first index two has just one lower position and its deleted index is zero.",
+      "clause": "leading-one-deletion",
+      "conclusion": "Lean uses this exact leading-one deletion both in the term multiplied by two and as the common index from which each summand is formed.",
+      "definitions": "The natural logarithm in base two is its floor. Subtracting that power of two from the index gives the distance to the largest power of two at most the index, as in A053645.",
+      "dependencies": "The A053645 link in the primary source describes deleting the leading one. Nat.log at base two supplies the position appearing in that definition.",
+      "hypotheses": "The strict index bound ensures a leading binary one and places the leading power at most at the original index, so natural subtraction gives the stated distance.",
+      "nonvacuity": "At index two the leading power is two and the deleted index is zero, which is a valid index of the specified sequence.",
+      "quantifiers": "For each natural index above one, the leading position is determined before ranging over the lower bit positions.",
+      "scope_and_credit": "This definition expands Kurkov’s A053645 reference literally on the conjecture domain and leaves the same formula for every allowed index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the original index is a power of two, every included bit is zero. At index three its one lower bit is set and produces a copy of the deleted-index value.",
+      "clause": "bit-of-original-index",
+      "conclusion": "A zero bit contributes the term at the index formed by setting it. A one bit contributes a copy of the value at the index with its leading bit deleted.",
+      "definitions": "The remainder modulo two after natural division by the position’s power of two equals the original binary digit at that position.",
+      "dependencies": "The bit test is written in Kurkov’s formula. Lean uses natural division and remainder in the same order as the source definition.",
+      "hypotheses": "Every summed position belongs to the range of the leading position. The remainder modulo two is zero or one, so the expression one minus that digit never truncates.",
+      "nonvacuity": "Both bit values occur inside the requested domain, as demonstrated by the lower bit of index two and the lower bit of index three.",
+      "quantifiers": "The bit is evaluated for each lower position, starting at zero and ending one below the leading position. The input is the original index.",
+      "scope_and_credit": "The original-index bit test is part of Kurkov’s 2019 formula and retains its effect at every lower position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the terms are twice the value at zero and the value at one, yielding four. At index three the one lower bit contributes a copy of the value at one, yielding six.",
+      "clause": "whole-lower-bit-identity",
+      "conclusion": "The asserted equality gives the value at the original index as twice the value after deleting the leading one plus the complete sum over lower positions, with multiplicity.",
+      "definitions": "The summand evaluates the same sequence at the deleted-leading-one index plus the power for the selected position times one minus the original bit.",
+      "dependencies": "The FORMULA conjecture specifies the full sum and the source sequence name and data supply its inputs. The later Trureturing proof establishes this equality for the same sequence.",
+      "hypotheses": "The only sequence assumptions are natural values, the two specified initial values, and the binary-weight recurrence above one. The index condition is strict.",
+      "nonvacuity": "The recurrence determines an actual sequence, and the conclusion covers infinitely many indices, including the first case and every larger power of two.",
+      "quantifiers": "The conclusion applies to every natural index greater than one. The finite range takes each lower position from zero through the leading position minus one.",
+      "scope_and_credit": "This is Mikhail Kurkov’s entire November 2019 conjecture. The April 2023 binomial identity and the March 2023 transform have independent original statements and distinct conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21f792d5ee741635a4eb50a6ce016f37fd0f47ec244a4a0b75b8909447f4fde0",
+  "repository": "lean4human/L4H-20261210-223601-48BF-KurkovA284005LowerBitRecurrence",
+  "reviewer_operation": "site-review-XL47lypRyN_ShXCVBhyWVXgjbI9RNKUapHV9nedxYxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the November 10, 2019 FORMULA conjecture with the sequence name and data in the fixed OEIS A284005 snapshot, the frozen README, and the frozen Lean target. The target retains both initial values, the complete defining recurrence, the strict lower bound, the leading-one deletion, the original-index bit test, and one summand for each lower position. All existing-one contributions retain their multiplicity. The fixed team result is a proof of this external original question over its entire domain.",
+  "source_digest": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b",
+  "target_id": "proposition"
+}
