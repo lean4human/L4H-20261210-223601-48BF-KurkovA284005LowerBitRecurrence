@@ -24,6 +24,30 @@
           "value": "这条递推将初值之后的每一项表示为去掉最高位所得下标及逐个将其低位置一所得下标处的数列值之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices zero and one occur as initial values. For any power of two, deleting the leading bit yields zero and all lower bits are zero. Indices two and three exercise the zero-bit and existing-one contributions respectively.",
+        "correspondence": {
+          "conclusion": "Every index greater than one satisfies the equality with twice the value at the deleted-leading-one index and one summand for every lower bit, retaining all repeated contributions.",
+          "correspondence": "The frozen Lean quantifiers, hypotheses, natural-number operations and full finite range match the source and the frozen manuscript. The quantified function is unique under the premises, and the fixed Trureturing declaration proves the identity for that sequence.",
+          "definitions": "Binary weight counts the ones in the original index. The leading position is the floor of the base-two logarithm, and deleting the leading one subtracts the corresponding power of two. The bit test divides the original index by the position’s power of two and takes the remainder modulo two.",
+          "hypotheses": "The sequence takes natural values, starts with one and two, and satisfies the halving recurrence multiplied by one plus the binary weight at every index greater than one.",
+          "reviewer": "site-review-XL47lypRyN_ShXCVBhyWVXgjbI9RNKUapHV9nedxYxY",
+          "scope": "The original 2019 lower-bit identity is covered on its full domain. The two 2023 conjectures have their own original statements and different summands or ranges. The 2021 formulas are separate even and odd recurrence entries.",
+          "source_statement": "OEIS A284005 FORMULA, first conjecture, Mikhail Kurkov, November 10, 2019. The sequence name gives the defining recurrence and the conjecture and displayed data supply both initial values."
+        },
+        "dependencies": "The original OEIS entry supplies A284005, cites A000120 for its binary weight, and cites A053645 for leading-bit deletion. The frozen target uses Mathlib for the corresponding arithmetic and finite sum. The fixed Trureturing proof is later evidence for the complete conjecture.",
+        "domains": "The sequence has natural-number indices and values. The strict index bound in the conclusion corresponds to natural indices starting at two, and the finite sum uses zero-based natural bit positions below the leading bit.",
+        "evidence": {
+          "audit_sha256": "e8e5142ec1d119e8651dd4570f5ca540a45c418aab0c5675b950abbcf66a7c7d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21f792d5ee741635a4eb50a6ce016f37fd0f47ec244a4a0b75b8909447f4fde0"
+        },
+        "nonvacuity": "At every index greater than one, the halved index is smaller. Beginning with the two initial values therefore yields a unique natural-valued sequence. The upstream result supplies that sequence and its defining properties.",
+        "preparer": "site-publication-a7011c6a149de3b2071d0316295563672297ccbd",
+        "reviewer": "site-review-XL47lypRyN_ShXCVBhyWVXgjbI9RNKUapHV9nedxYxY",
+        "source_sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b",
+        "target_digest": "8dea39d628f0b7d0c27245aa751e5b21f580eb9ec8004d5a64a4ae4fe03e335e"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "a7011c6a149de3b2071d0316295563672297ccbd",
         "sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8dea39d628f0b7d0c27245aa751e5b21f580eb9ec8004d5a64a4ae4fe03e335e"
     }
   }
