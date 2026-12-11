@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w(n)$ be the number of ones in the binary expansion of $n$ (OEIS A000120). The sequence $a\\colon\\mathbb{N}\\to\\mathbb{N}$",
+      "id": "sequence-domain-and-weight",
+      "lean_fragment": "  let wt (n : ℕ) : ℕ := (Nat.digits 2 n).sum\n  ∀ a : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w(n)$ be the number of ones in the binary expansion of $n$ (OEIS A000120). The sequence $a\\colon\\mathbb{N}\\to\\mathbb{N}$ is determined by $a(0)=1$, $a(1)=2$, and $a(n)=(1+w(n))\\,a(\\lfloor n/2\\rfloor)$ for $n>1$. The leading-one deletion function $f$ is OEIS A053645 on the domain of the identity.",
+      "id": "initial-values",
+      "lean_fragment": "    a 0 = 1 →\n    a 1 = 2 →\n    (∀ n : ℕ, 1 < n → a n = (1 + wt n) * a (n / 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence $a\\colon\\mathbb{N}\\to\\mathbb{N}$ is determined by $a(0)=1$, $a(1)=2$, and $a(n)=(1+w(n))\\,a(\\lfloor n/2\\rfloor)$ for $n>1$. The leading-one deletion function $f$ is OEIS A053645 on the domain of the identity.",
+      "id": "binary-weight-defining-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 1 < n → a n = (1 + wt n) * a (n / 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L=\\lfloor\\log_2 n\\rfloor$, $f(n)=n-2^L$ is the index obtained by deleting the leading binary one",
+      "id": "leading-one-deletion",
+      "lean_fragment": "      a n = 2 * a (n - 2 ^ Nat.log 2 n) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ is the bit at position $k$, counted from the least significant bit.",
+      "id": "bit-of-original-index",
+      "lean_fragment": "          a (n - 2 ^ Nat.log 2 n + 2 ^ k * (1 - n / 2 ^ k % 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every integer $n>1$ satisfies the identity below, where $L=\\lfloor\\log_2 n\\rfloor$, $f(n)=n-2^L$ is the index obtained by deleting the leading binary one, and $T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ is the bit at position $k$, counted from the least significant bit.\n\n$$\na(n)=2a\\bigl(f(n)\\bigr)+\n\\sum_{k=0}^{L-1}a\\bigl(f(n)+2^k(1-T(n,k))\\bigr).\n$$\n\nThe sum takes one term for each position $0\\le k<L$. Each position where $T(n,k)=1$ contributes a copy of $a(f(n))$.",
+      "id": "whole-lower-bit-identity",
+      "lean_fragment": "    ∀ n : ℕ, 1 < n →\n      a n = 2 * a (n - 2 ^ Nat.log 2 n) +\n        ∑ k ∈ Finset.range (Nat.log 2 n),\n          a (n - 2 ^ Nat.log 2 n + 2 ^ k * (1 - n / 2 ^ k % 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7011c6a149de3b2071d0316295563672297ccbd",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete equality for every index greater than one using the two initial values and the binary-weight recurrence. It preserves one summand for each lower position, including a repeated contribution for each bit that is already one.",
+      "credit": "Mikhail Kurkov proposed the equality on November 10, 2019 in the OEIS entry A284005, created by Antti Karttunen in 2017. Trureturing later proved the full identity in Theorem 1.1 of Kurkov’s Lower-Bit Recurrence.",
+      "motivation": "The defining recurrence computes the sequence by repeatedly halving the index. Kurkov’s proposed equality connects that process to deleting the leading binary one and setting each lower position in turn.",
+      "statement": "Prove that every integer $n>1$ satisfies the identity below, where $L=\\lfloor\\log_2 n\\rfloor$, $f(n)=n-2^L$ is the index obtained by deleting the leading binary one, and $T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ is the bit at position $k$, counted from the least significant bit.\n\n$$\na(n)=2a\\bigl(f(n)\\bigr)+\n\\sum_{k=0}^{L-1}a\\bigl(f(n)+2^k(1-T(n,k))\\bigr).\n$$\n\nThe sum takes one term for each position $0\\le k<L$. Each position where $T(n,k)=1$ contributes a copy of $a(f(n))$.",
+      "title": "Kurkov’s lower-bit recurrence for OEIS A284005"
+    },
+    "zh": {
+      "contribution": "冻结命题采用原初值与二进制权重递推，对每个大于一的下标断言完整恒等式。每个低位都贡献一项，原来已经为一的各位分别贡献一次删去最高位后的数列值。",
+      "credit": "Mikhail Kurkov 于 2019 年 11 月 10 日在 Antti Karttunen 于 2017 年创建的 OEIS A284005 条目中提出这一恒等式。Trureturing 在《Kurkov 的低位递推》定理 1.1 中证明了整个原题。",
+      "motivation": "数列的定义递推以每次将下标减半并向下取整来求值。Kurkov 提出的恒等式把这一递推和删去最高二进制位的一、再依次将各个低位置为一联系起来。",
+      "statement": "证明下式对每个整数 $n>1$ 成立。这里 $L=\\lfloor\\log_2 n\\rfloor$，$f(n)=n-2^L$ 表示去掉二进制最高位的 $1$ 后得到的下标，$T(n,k)=\\lfloor n/2^k\\rfloor\\bmod 2$ 表示从最低位起编号为 $k$ 的二进制位。\n\n$$\na(n)=2a\\bigl(f(n)\\bigr)+\n\\sum_{k=0}^{L-1}a\\bigl(f(n)+2^k(1-T(n,k))\\bigr).\n$$\n\n求和对每个位置 $0\\le k<L$ 各取一项。凡 $T(n,k)=1$ 的位置，各贡献一个 $a(f(n))$。",
+      "title": "Kurkov 的 OEIS A284005 低位递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-223601-48BF-KurkovA284005LowerBitRecurrence",
+  "review_scope": {
+    "boundary_cases": "Indices zero and one occur as initial values. For any power of two, deleting the leading bit yields zero and all lower bits are zero. Indices two and three exercise the zero-bit and existing-one contributions respectively.",
+    "correspondence": {
+      "conclusion": "Every index greater than one satisfies the equality with twice the value at the deleted-leading-one index and one summand for every lower bit, retaining all repeated contributions.",
+      "correspondence": "The frozen Lean quantifiers, hypotheses, natural-number operations and full finite range match the source and the frozen manuscript. The quantified function is unique under the premises, and the fixed Trureturing declaration proves the identity for that sequence.",
+      "definitions": "Binary weight counts the ones in the original index. The leading position is the floor of the base-two logarithm, and deleting the leading one subtracts the corresponding power of two. The bit test divides the original index by the position’s power of two and takes the remainder modulo two.",
+      "hypotheses": "The sequence takes natural values, starts with one and two, and satisfies the halving recurrence multiplied by one plus the binary weight at every index greater than one.",
+      "reviewer": "site-review-XL47lypRyN_ShXCVBhyWVXgjbI9RNKUapHV9nedxYxY",
+      "scope": "The original 2019 lower-bit identity is covered on its full domain. The two 2023 conjectures have their own original statements and different summands or ranges. The 2021 formulas are separate even and odd recurrence entries.",
+      "source_statement": "OEIS A284005 FORMULA, first conjecture, Mikhail Kurkov, November 10, 2019. The sequence name gives the defining recurrence and the conjecture and displayed data supply both initial values."
+    },
+    "dependencies": "The original OEIS entry supplies A284005, cites A000120 for its binary weight, and cites A053645 for leading-bit deletion. The frozen target uses Mathlib for the corresponding arithmetic and finite sum. The fixed Trureturing proof is later evidence for the complete conjecture.",
+    "domains": "The sequence has natural-number indices and values. The strict index bound in the conclusion corresponds to natural indices starting at two, and the finite sum uses zero-based natural bit positions below the leading bit.",
+    "nonvacuity": "At every index greater than one, the halved index is smaller. Beginning with the two initial values therefore yields a unique natural-valued sequence. The upstream result supplies that sequence and its defining properties.",
+    "preparer": "site-publication-a7011c6a149de3b2071d0316295563672297ccbd",
+    "reviewer": "site-review-XL47lypRyN_ShXCVBhyWVXgjbI9RNKUapHV9nedxYxY",
+    "source_sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b",
+    "target_digest": "8dea39d628f0b7d0c27245aa751e5b21f580eb9ec8004d5a64a4ae4fe03e335e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A284005, FORMULA (%F), first conjecture, dated November 10, 2019. See the sequence name (%N) for the defining recurrence and the data for the initial values.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the lower-bit recurrence in the OEIS entry authored by Antti Karttunen. TrureTuring gives a Lean proof for the entire original domain.",
+    "revision": "a7011c6a149de3b2071d0316295563672297ccbd",
+    "sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b"
+  },
+  "source_digest": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b",
+  "sources": {
+    "README.md": {
+      "sha256": "9550b128841656540e6c86ef279c74852aec8d11244d471fabb05ddede75de1b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let wt (n : ℕ) : ℕ := (Nat.digits 2 n).sum\n  ∀ a : ℕ → ℕ,\n    a 0 = 1 →\n    a 1 = 2 →\n    (∀ n : ℕ, 1 < n → a n = (1 + wt n) * a (n / 2)) →\n    ∀ n : ℕ, 1 < n →\n      a n = 2 * a (n - 2 ^ Nat.log 2 n) +\n        ∑ k ∈ Finset.range (Nat.log 2 n),\n          a (n - 2 ^ Nat.log 2 n + 2 ^ k * (1 - n / 2 ^ k % 2))\n",
+    "state": "preparing",
+    "target_digest": "8dea39d628f0b7d0c27245aa751e5b21f580eb9ec8004d5a64a4ae4fe03e335e"
+  },
+  "target_id": "proposition"
+}
